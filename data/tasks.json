@@ -1,0 +1,9 @@
+[
+  {
+    "task_id": 1,
+    "colour_id": 2,
+    "name": "Test id adaptability from beginning",
+    "comment": "Delete this task to test if the tasks can handle deletion",
+    "isComplete": false
+  }
+]
