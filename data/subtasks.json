@@ -1,8 +1,251 @@
-[
-  {
-    "subtask_id": 1,
-    "task_id": 1,
-    "name": "Try deleting this subtask",
-    "isComplete": false
-  }
-]
+[ {
+  "subtask_id" : 1,
+  "task_id" : 1,
+  "name" : "add change",
+  "isComplete" : false
+}, {
+  "subtask_id" : 2,
+  "task_id" : 1,
+  "name" : "editing subtask..",
+  "isComplete" : false
+}, {
+  "subtask_id" : 3,
+  "task_id" : 1,
+  "name" : "Test completing a subtask",
+  "isComplete" : false
+}, {
+  "subtask_id" : 4,
+  "task_id" : 1,
+  "name" : "Test saving subtasks",
+  "isComplete" : false
+}, {
+  "subtask_id" : 5,
+  "task_id" : 1,
+  "name" : "Check subtask display",
+  "isComplete" : false
+}, {
+  "subtask_id" : 6,
+  "task_id" : 2,
+  "name" : "Practice VBox",
+  "isComplete" : false
+}, {
+  "subtask_id" : 7,
+  "task_id" : 2,
+  "name" : "Practice HBox",
+  "isComplete" : false
+}, {
+  "subtask_id" : 8,
+  "task_id" : 2,
+  "name" : "Practice BorderPane",
+  "isComplete" : false
+}, {
+  "subtask_id" : 9,
+  "task_id" : 2,
+  "name" : "Create a basic layout",
+  "isComplete" : false
+}, {
+  "subtask_id" : 10,
+  "task_id" : 2,
+  "name" : "Test different spacing",
+  "isComplete" : false
+}, {
+  "subtask_id" : 11,
+  "task_id" : 3,
+  "name" : "Create the task card layout",
+  "isComplete" : false
+}, {
+  "subtask_id" : 12,
+  "task_id" : 3,
+  "name" : "Add the task name",
+  "isComplete" : false
+}, {
+  "subtask_id" : 13,
+  "task_id" : 3,
+  "name" : "Add the colour indicator",
+  "isComplete" : false
+}, {
+  "subtask_id" : 14,
+  "task_id" : 3,
+  "name" : "Add task controls",
+  "isComplete" : false
+}, {
+  "subtask_id" : 15,
+  "task_id" : 3,
+  "name" : "Test multiple task cards",
+  "isComplete" : false
+}, {
+  "subtask_id" : 16,
+  "task_id" : 4,
+  "name" : "Create the edit interface",
+  "isComplete" : false
+}, {
+  "subtask_id" : 17,
+  "task_id" : 4,
+  "name" : "Edit the task name",
+  "isComplete" : false
+}, {
+  "subtask_id" : 18,
+  "task_id" : 4,
+  "name" : "Edit the task comment",
+  "isComplete" : false
+}, {
+  "subtask_id" : 19,
+  "task_id" : 4,
+  "name" : "Save edited information",
+  "isComplete" : false
+}, {
+  "subtask_id" : 20,
+  "task_id" : 4,
+  "name" : "Test cancelling an edit",
+  "isComplete" : false
+}, {
+  "subtask_id" : 21,
+  "task_id" : 5,
+  "name" : "Create the completion button",
+  "isComplete" : false
+}, {
+  "subtask_id" : 22,
+  "task_id" : 5,
+  "name" : "Change the completion state",
+  "isComplete" : false
+}, {
+  "subtask_id" : 23,
+  "task_id" : 5,
+  "name" : "Change the completion icon",
+  "isComplete" : false
+}, {
+  "subtask_id" : 24,
+  "task_id" : 5,
+  "name" : "Save completion state",
+  "isComplete" : false
+}, {
+  "subtask_id" : 25,
+  "task_id" : 5,
+  "name" : "Test completing and uncompleting",
+  "isComplete" : false
+}, {
+  "subtask_id" : 26,
+  "task_id" : 6,
+  "name" : "Load all available colours",
+  "isComplete" : false
+}, {
+  "subtask_id" : 27,
+  "task_id" : 6,
+  "name" : "Get a colour by ID",
+  "isComplete" : false
+}, {
+  "subtask_id" : 28,
+  "task_id" : 6,
+  "name" : "Get the colour hex value",
+  "isComplete" : false
+}, {
+  "subtask_id" : 29,
+  "task_id" : 6,
+  "name" : "Apply a colour to a task",
+  "isComplete" : false
+}, {
+  "subtask_id" : 30,
+  "task_id" : 6,
+  "name" : "Test different task colours",
+  "isComplete" : false
+}, {
+  "subtask_id" : 31,
+  "task_id" : 7,
+  "name" : "Create the subtask model",
+  "isComplete" : false
+}, {
+  "subtask_id" : 32,
+  "task_id" : 7,
+  "name" : "Link subtasks to tasks",
+  "isComplete" : false
+}, {
+  "subtask_id" : 33,
+  "task_id" : 7,
+  "name" : "Display subtasks",
+  "isComplete" : false
+}, {
+  "subtask_id" : 34,
+  "task_id" : 7,
+  "name" : "Add new subtasks",
+  "isComplete" : false
+}, {
+  "subtask_id" : 35,
+  "task_id" : 7,
+  "name" : "Delete subtasks",
+  "isComplete" : false
+}, {
+  "subtask_id" : 36,
+  "task_id" : 8,
+  "name" : "Add a test task",
+  "isComplete" : false
+}, {
+  "subtask_id" : 37,
+  "task_id" : 8,
+  "name" : "Edit the test task",
+  "isComplete" : false
+}, {
+  "subtask_id" : 38,
+  "task_id" : 8,
+  "name" : "Delete the test task",
+  "isComplete" : false
+}, {
+  "subtask_id" : 39,
+  "task_id" : 8,
+  "name" : "Check the JSON structure",
+  "isComplete" : false
+}, {
+  "subtask_id" : 40,
+  "task_id" : 8,
+  "name" : "Verify changes persist",
+  "isComplete" : false
+}, {
+  "subtask_id" : 41,
+  "task_id" : 9,
+  "name" : "Create the main layout",
+  "isComplete" : false
+}, {
+  "subtask_id" : 42,
+  "task_id" : 9,
+  "name" : "Add the task list",
+  "isComplete" : false
+}, {
+  "subtask_id" : 43,
+  "task_id" : 9,
+  "name" : "Add task controls",
+  "isComplete" : false
+}, {
+  "subtask_id" : 44,
+  "task_id" : 9,
+  "name" : "Add task creation",
+  "isComplete" : false
+}, {
+  "subtask_id" : 45,
+  "task_id" : 9,
+  "name" : "Test the main screen",
+  "isComplete" : false
+}, {
+  "subtask_id" : 46,
+  "task_id" : 10,
+  "name" : "Test adding tasks",
+  "isComplete" : false
+}, {
+  "subtask_id" : 47,
+  "task_id" : 10,
+  "name" : "Test editing tasks",
+  "isComplete" : false
+}, {
+  "subtask_id" : 48,
+  "task_id" : 10,
+  "name" : "Test deleting tasks",
+  "isComplete" : false
+}, {
+  "subtask_id" : 49,
+  "task_id" : 10,
+  "name" : "Test completing tasks",
+  "isComplete" : false
+}, {
+  "subtask_id" : 50,
+  "task_id" : 10,
+  "name" : "Test the complete workflow",
+  "isComplete" : false
+} ]

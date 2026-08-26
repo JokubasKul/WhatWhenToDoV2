@@ -1,72 +1,61 @@
-[
-  {
-    "task_id": 1,
-    "colour_id": 2,
-    "name": "Test id adaptability from beginning",
-    "comment": "Delete this task to test if the tasks can handle deletion",
-    "isComplete": false
-  },
-  {
-    "task_id": 2,
-    "colour_id": 5,
-    "name": "Finish JavaFX basics",
-    "comment": "This is a very long comment that will automatically wrap onto multiple lines instead of continuing forever horizontally. ",
-    "isComplete": false
-  },
-  {
-    "task_id": 3,
-    "colour_id": 8,
-    "name": "Create task boxes",
-    "comment": "Display each task as a separate UI element",
-    "isComplete": false
-  },
-  {
-    "task_id": 4,
-    "colour_id": 12,
-    "name": "Implement task editing",
-    "comment": "Allow the task name and comment to be changed",
-    "isComplete": false
-  },
-  {
-    "task_id": 5,
-    "colour_id": 15,
-    "name": "Add task completion",
-    "comment": "Create a way to mark tasks as complete",
-    "isComplete": false
-  },
-  {
-    "task_id": 6,
-    "colour_id": 18,
-    "name": "Test colour selection",
-    "comment": "Make sure colour IDs correctly load their hex values",
-    "isComplete": false
-  },
-  {
-    "task_id": 7,
-    "colour_id": 21,
-    "name": "Create subtasks",
-    "comment": "Implement subtasks linked to their parent tasks",
-    "isComplete": false
-  },
-  {
-    "task_id": 8,
-    "colour_id": 24,
-    "name": "Test JSON saving",
-    "comment": "Make sure changes are correctly written back to the JSON file",
-    "isComplete": false
-  },
-  {
-    "task_id": 9,
-    "colour_id": 27,
-    "name": "Build the main task screen",
-    "comment": "Combine the task boxes into the main application view",
-    "isComplete": false
-  },
-  {
-    "task_id": 10,
-    "colour_id": 29,
-    "name": "Test the complete application",
-    "comment": "Check that all task functionality works together",
-    "isComplete": false
-  }
-]
+[ {
+  "task_id" : 1,
+  "colour_id" : 2,
+  "name" : "Test task updating",
+  "comment" : "Delete this task to test if the tasks can handle deletion",
+  "isComplete" : false
+}, {
+  "task_id" : 2,
+  "colour_id" : 5,
+  "name" : "Finish JavaFX basics",
+  "comment" : "This is a very long comment that will automatically wrap onto multiple lines instead of continuing forever horizontally. ",
+  "isComplete" : false
+}, {
+  "task_id" : 3,
+  "colour_id" : 8,
+  "name" : "Create task boxes",
+  "comment" : "Display each task as a separate UI element",
+  "isComplete" : false
+}, {
+  "task_id" : 4,
+  "colour_id" : 12,
+  "name" : "Add the ability to change the task name",
+  "comment" : "Allow the task name and comment to be changed",
+  "isComplete" : false
+}, {
+  "task_id" : 5,
+  "colour_id" : 15,
+  "name" : "Add task completion",
+  "comment" : "Create a way to mark tasks as complete",
+  "isComplete" : false
+}, {
+  "task_id" : 6,
+  "colour_id" : 18,
+  "name" : "Test colour selection",
+  "comment" : "Make sure colour IDs correctly load their hex values",
+  "isComplete" : false
+}, {
+  "task_id" : 7,
+  "colour_id" : 21,
+  "name" : "Create subtasks",
+  "comment" : "Implement subtasks linked to their parent tasks",
+  "isComplete" : false
+}, {
+  "task_id" : 8,
+  "colour_id" : 24,
+  "name" : "Test JSON saving",
+  "comment" : "Make sure changes are correctly written back to the JSON file",
+  "isComplete" : false
+}, {
+  "task_id" : 9,
+  "colour_id" : 27,
+  "name" : "Build the main task screen",
+  "comment" : "Combine the task boxes into the main application view",
+  "isComplete" : false
+}, {
+  "task_id" : 10,
+  "colour_id" : 26,
+  "name" : "Test the complete application",
+  "comment" : "Check that all task functionality works together",
+  "isComplete" : false
+} ]

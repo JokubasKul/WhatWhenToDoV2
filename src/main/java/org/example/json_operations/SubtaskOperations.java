@@ -55,6 +55,7 @@ public class SubtaskOperations {
         for(Subtask subtask : subtasks){
             if(subtask.getSubtask_id()==subtask_id){
                 subtask.setName(name);
+                break;
             }
         }
 

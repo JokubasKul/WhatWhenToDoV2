@@ -101,6 +101,18 @@ public class TaskOperations {
         saveChangesToJson();
     }
 
+    public void editTaskColour(int task_id, int colour_id) throws IOException {
+
+        for (Task task : tasks) {
+            if (task.getTask_id() == task_id) {
+                task.setColour_id(colour_id);
+                break;
+            }
+        }
+
+        saveChangesToJson();
+    }
+
     public void saveChangesToJson() throws IOException {
         mapper.writerWithDefaultPrettyPrinter()
                 .writeValue(file, tasks);
