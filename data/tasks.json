@@ -27,13 +27,13 @@
   "colour_id" : 15,
   "name" : "Add task completion",
   "comment" : "Create a way to mark tasks as complete",
-  "isComplete" : false
+  "isComplete" : true
 }, {
   "task_id" : 6,
   "colour_id" : 18,
   "name" : "Test colour selection",
   "comment" : "Make sure colour IDs correctly load their hex values",
-  "isComplete" : false
+  "isComplete" : true
 }, {
   "task_id" : 7,
   "colour_id" : 21,
@@ -57,5 +57,11 @@
   "colour_id" : 26,
   "name" : "Test the complete application",
   "comment" : "Check that all task functionality works together",
+  "isComplete" : false
+}, {
+  "task_id" : 11,
+  "colour_id" : 13,
+  "name" : "Test adding new tasks",
+  "comment" : "",
   "isComplete" : false
 } ]
