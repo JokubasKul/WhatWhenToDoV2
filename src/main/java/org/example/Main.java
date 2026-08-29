@@ -38,10 +38,15 @@ public class Main extends Application {
         // LEFT: Tasks
         taskContainer.setPrefWidth(400);
 
+        root.setOnMouseClicked(event -> {
+            clearSubtaskPanel();
+        });
+
         VBox taskSection = new VBox(10);
         taskSection.setPrefWidth(400);
 
         HBox newTask = createNewTaskField();
+        newTask.setAlignment(Pos.CENTER);
 
         taskSection.getChildren().addAll(
                 newTask,
@@ -49,20 +54,12 @@ public class Main extends Application {
         );
 
         // RIGHT: Subtasks
-        subtaskPanel.setPrefWidth(300);
-        subtaskPanel.setPadding(new Insets(15));
+        subtaskPanel.setPrefWidth(310);
+        subtaskPanel.setPadding(new Insets(10));
 
         subtaskPanel.setStyle(
                 "-fx-background-color: #eeeeee;"
         );
-
-        Label subtaskTitle = new Label("Select a task");
-        subtaskTitle.setStyle(
-                "-fx-font-size: 18;" +
-                        "-fx-font-weight: bold;"
-        );
-
-        subtaskPanel.getChildren().add(subtaskTitle);
 
         refreshTaskContainer();
 
@@ -71,18 +68,189 @@ public class Main extends Application {
                 subtaskPanel
         );
 
-        Scene scene = new Scene(root, 800, 660);
+        Scene scene = new Scene(root, 800, 680);
 
         stage.setTitle("My App");
         stage.setScene(scene);
         stage.show();
     }
 
+    private VBox createTaskCard(Task task) throws IOException {
+
+        TaskOperations taskOperations = new TaskOperations();
+
+        VBox card = new VBox(0);
+
+        card.setStyle(
+                "-fx-border-color: #cccccc;" +
+                        "-fx-border-width: 2;" +
+                        "-fx-background-color: #f9f9f9;"
+        );
+        String whiteColour = "#f9f9f9";
+        card.setOnMouseEntered(event -> {
+            card.setStyle(
+                    "-fx-border-color: #000000;" +
+                            "-fx-border-width: 2;" +
+                            "-fx-background-color: " + darkenColour(whiteColour) + ";"
+            );
+        });
+        card.setOnMouseExited(event -> {
+            card.setStyle(
+                    "-fx-border-color: #cccccc;" +
+                            "-fx-border-width: 2;" +
+                            "-fx-background-color: #f9f9f9;"
+            );
+        });
+
+        // Colour strip
+        Pane colourStrip = new Pane();
+        colourStrip.setPrefHeight(8);
+
+        OptionOperations optionOperations;
+
+        try {
+            optionOperations = new OptionOperations();
+
+            String colour = optionOperations.getColourHex(task.getColour_id());
+
+            if (colour == null) {
+                colour = "#D3D3D3";
+            }
+
+            final String originalColour = colour;
+            final String darkerColour = darkenColour(colour);
+
+            colourStrip.setStyle(
+                    "-fx-background-color: " + originalColour + ";"
+            );
+
+            colourStrip.setOnMouseEntered(event -> {
+                colourStrip.setStyle(
+                        "-fx-background-color: " + darkerColour + ";"
+                );
+            });
+
+            colourStrip.setOnMouseExited(event -> {
+                colourStrip.setStyle(
+                        "-fx-background-color: " + originalColour + ";"
+                );
+            });
+
+        } catch (IOException e) {
+
+            colourStrip.setStyle(
+                    "-fx-background-color: #D3D3D3;"
+            );
+        }
+
+        colourStrip.setOnMouseClicked(event -> {
+            try {
+                event.consume();
+
+                showColourList(task, colourStrip);
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        });
+
+        //Main content
+        HBox content = new HBox(10);
+        content.setStyle("-fx-padding: 8;");
+
+        //Completion circle
+        Label complete = new Label(task.getIsComplete() ? "\u25cf" : "\u25cb");
+        complete.setStyle(
+                        "-fx-font-size: 18;" +
+                        "-fx-text-fill: black;"
+        );
+        complete.setOnMouseEntered(event -> {
+            complete.setStyle(
+                            "-fx-font-size: 18;" +
+                            "-fx-text-fill: gray;"
+            );
+        });
+        complete.setOnMouseExited(event -> {
+            complete.setStyle(
+                            "-fx-font-size: 18;" +
+                            "-fx-text-fill: black;"
+            );
+        });
+        complete.setOnMouseClicked(event -> {
+            try {
+
+                event.consume();//makes it so I don't click on the main task when pressing the complete button
+
+                taskOperations.completeTask(task.getTask_id());
+                clearSubtaskPanel();
+                refreshTaskContainer();
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+        });
+
+        //Task name
+        Label name = new Label(task.getName());
+
+        name.setStyle(
+                "-fx-font-size: 13;"
+        );
+        name.setWrapText(true);
+
+        HBox.setHgrow(name, Priority.ALWAYS);
+
+        Region commentSpacer = new Region();
+        HBox.setHgrow(commentSpacer, Priority.ALWAYS);
+
+        //Comment icon
+        Label comment = new Label("\ud83d\udcc4");
+
+        Label tooltipLabel = new Label(task.getComment());
+        tooltipLabel.setWrapText(true);
+        tooltipLabel.setPrefWidth(300);
+
+        Tooltip commentTooltip = new Tooltip();
+        commentTooltip.setGraphic(tooltipLabel);
+        commentTooltip.setShowDelay(Duration.ZERO);
+
+        comment.setTooltip(commentTooltip);
+
+        comment.setStyle(
+                "-fx-font-size: 18;" +
+                        "-fx-text-fill: gray;"
+        );
+        comment.setOnMouseEntered(event ->{
+            comment.setStyle(
+                    "-fx-font-size: 18;" +
+                    "-fx-text-fill: black;"
+            );
+        });
+        comment.setOnMouseExited(event ->{
+            comment.setStyle(
+                    "-fx-font-size: 18;" +
+                    "-fx-text-fill: gray;"
+            );
+        });
+
+        content.getChildren().addAll(
+                complete,
+                name,
+                commentSpacer,
+                comment
+        );
+
+        card.getChildren().addAll(
+                colourStrip,
+                content
+        );
+
+        return card;
+    }
+
     private HBox createNewTaskField() {
 
         HBox box = new HBox();
 
-        Label newTask = new Label("+ New task");
+        Label newTask = new Label("+ New Task");
 
         newTask.setStyle(
                 "-fx-font-size: 18;" +
@@ -161,185 +329,6 @@ public class Main extends Application {
         return box;
     }
 
-
-    private VBox createTaskCard(Task task) throws IOException {
-
-        TaskOperations taskOperations = new TaskOperations();
-
-        VBox card = new VBox(0);
-
-        card.setStyle(
-                "-fx-border-color: #cccccc;" +
-                        "-fx-border-width: 1;" +
-                        "-fx-background-color: #f9f9f9;"
-        );
-        String whiteColour = "#f9f9f9";
-        card.setOnMouseEntered(event -> {
-            card.setStyle(
-                    "-fx-border-color: #000000;" +
-                            "-fx-border-width: 1;" +
-                            "-fx-background-color: " + darkenColour(whiteColour) + ";"
-            );
-        });
-        card.setOnMouseExited(event -> {
-            card.setStyle(
-                    "-fx-border-color: #cccccc;" +
-                            "-fx-border-width: 1;" +
-                            "-fx-background-color: #f9f9f9;"
-            );
-        });
-
-        // Colour strip
-        Pane colourStrip = new Pane();
-        colourStrip.setPrefHeight(8);
-
-        OptionOperations optionOperations;
-
-        try {
-            optionOperations = new OptionOperations();
-
-            String colour = optionOperations.getColourHex(task.getColour_id());
-
-            if (colour == null) {
-                colour = "#D3D3D3";
-            }
-
-            final String originalColour = colour;
-            final String darkerColour = darkenColour(colour);
-
-            colourStrip.setStyle(
-                    "-fx-background-color: " + originalColour + ";"
-            );
-
-            colourStrip.setOnMouseEntered(event -> {
-                colourStrip.setStyle(
-                        "-fx-background-color: " + darkerColour + ";"
-                );
-            });
-
-            colourStrip.setOnMouseExited(event -> {
-                colourStrip.setStyle(
-                        "-fx-background-color: " + originalColour + ";"
-                );
-            });
-
-        } catch (IOException e) {
-
-            colourStrip.setStyle(
-                    "-fx-background-color: #D3D3D3;"
-            );
-        }
-
-        colourStrip.setOnMouseClicked(event -> {
-            try {
-                showColourList(task, colourStrip);
-            } catch (IOException e) {
-                e.printStackTrace();
-            }
-        });
-
-        //Main content
-        HBox content = new HBox(10);
-        content.setStyle("-fx-padding: 8;");
-
-        //Completion circle
-        Label complete = new Label(task.getIsComplete() ? "\u25cf" : "\u25cb");
-        complete.setStyle(
-                        "-fx-font-size: 18;" +
-                        "-fx-text-fill: black;"
-        );
-        complete.setOnMouseEntered(event -> {
-            complete.setStyle(
-                            "-fx-font-size: 18;" +
-                            "-fx-text-fill: gray;"
-            );
-        });
-        complete.setOnMouseExited(event -> {
-            complete.setStyle(
-                            "-fx-font-size: 18;" +
-                            "-fx-text-fill: black;"
-            );
-        });
-        complete.setOnMouseClicked(event -> {
-            try {
-                taskOperations.completeTask(task.getTask_id());
-                refreshTaskContainer();
-            } catch (IOException e) {
-                throw new RuntimeException(e);
-            }
-        });
-
-        //Task name
-        Label name = new Label(task.getName());
-
-        name.setStyle(
-                "-fx-font-size: 13;"
-        );
-        name.setWrapText(true);
-
-
-        //Comment icon
-        Label comment = new Label("\ud83d\udcc4");
-
-        Label tooltipLabel = new Label(task.getComment());
-        tooltipLabel.setWrapText(true);
-        tooltipLabel.setPrefWidth(300);
-
-        Tooltip commentTooltip = new Tooltip();
-        commentTooltip.setGraphic(tooltipLabel);
-        commentTooltip.setShowDelay(Duration.ZERO);
-
-        comment.setTooltip(commentTooltip);
-
-        comment.setStyle(
-                "-fx-font-size: 18;" +
-                        "-fx-text-fill: gray;"
-        );
-        comment.setOnMouseEntered(event ->{
-            comment.setStyle(
-                    "-fx-font-size: 18;" +
-                    "-fx-text-fill: black;"
-            );
-        });
-        comment.setOnMouseExited(event ->{
-            comment.setStyle(
-                    "-fx-font-size: 18;" +
-                    "-fx-text-fill: gray;"
-            );
-        });
-
-        //Subtasks button
-        Button subtasks = new Button("\u25bc");
-
-        subtasks.setStyle(
-                "-fx-padding: 3 8;" +
-                        "-fx-font-size: 11;"
-        );
-
-        // Delete button
-        Button delete = new Button("\u2717");
-
-        delete.setStyle(
-                "-fx-padding: 3 8;" +
-                        "-fx-text-fill: red;"
-        );
-
-        content.getChildren().addAll(
-                complete,
-                name,
-                comment,
-                subtasks,
-                delete
-        );
-
-        card.getChildren().addAll(
-                colourStrip,
-                content
-        );
-
-        return card;
-    }
-
     private String darkenColour(String hex) {
 
         int r = Integer.parseInt(hex.substring(1, 3), 16);
@@ -365,6 +354,8 @@ public class Main extends Application {
             card.setOnMouseClicked(event -> {
                 try {
                     showSubtasks(task, subtaskPanel);
+
+                    event.consume();
                 } catch (IOException e) {
                     throw new RuntimeException(e);
                 }
@@ -529,6 +520,8 @@ public class Main extends Application {
         // Click task name
         mainTask.setOnMouseClicked(event -> {
 
+            event.consume();
+
             mainTask.setVisible(false);
             mainTask.setManaged(false);
 
@@ -573,10 +566,12 @@ public class Main extends Application {
             mainTask.setManaged(true);
         });
 
+        HBox newSubtaskField = createNewSubtaskField(task);
 
         subtaskPanel.getChildren().addAll(
                 mainTask,
-                editMainTask
+                editMainTask,
+                newSubtaskField
         );
 
         SubtaskOperations subtaskOperations = new SubtaskOperations();
@@ -584,7 +579,7 @@ public class Main extends Application {
         List<Subtask> subtasks = subtaskOperations.getAllSubtasks(task.getTask_id());
 
         for (Subtask subtask : subtasks) {
-            if (subtask.getTask_id() == task.getTask_id()) {
+            if (subtask.getTask_id() == task.getTask_id() && !subtask.getIsComplete()) {
 
                 HBox subtaskBox = new HBox(10);
 
@@ -592,10 +587,8 @@ public class Main extends Application {
                         Pos.CENTER_LEFT
                 );
 
-
                 // Completion circle
-                Label complete = new Label(
-                        subtask.getIsComplete() ? "\u25cf" : "\u25cb"
+                Label complete = new Label(subtask.getIsComplete() ? "\u25cf" : "\u25cb"
                 );
 
                 complete.setStyle(
@@ -613,6 +606,15 @@ public class Main extends Application {
                             "-fx-font-size: 17;" +
                                     "-fx-text-fill: black;"
                     );
+                });
+                complete.setOnMouseClicked(event -> {
+                    try {
+                        event.consume();
+                        subtaskOperations.completeSubtask(subtask.getSubtask_id());
+                        showSubtasks(task, subtaskPanel);
+                    } catch (IOException e) {
+                        throw new RuntimeException(e);
+                    }
                 });
 
 
@@ -634,6 +636,8 @@ public class Main extends Application {
 
                 // Click subtask name
                 name.setOnMouseClicked(event -> {
+
+                    event.consume();
 
                     name.setVisible(false);
                     name.setManaged(false);
@@ -689,6 +693,95 @@ public class Main extends Application {
                 );
             }
         }
+    }
+
+    private void clearSubtaskPanel(){
+        subtaskPanel.getChildren().clear();
+    }
+
+    private HBox createNewSubtaskField(Task task) {
+
+        HBox box = new HBox();
+
+        Label newTask = new Label("+ New Subtask");
+
+        newTask.setStyle(
+                "-fx-font-size: 13;" +
+                        "-fx-font-weight: bold;" +
+                        "-fx-text-fill: black;" +
+                        "-fx-cursor: hand;"
+        );
+        newTask.setOnMouseEntered(event ->{
+            newTask.setStyle(
+                    "-fx-font-size: 13;" +
+                            "-fx-font-weight: bold;" +
+                            "-fx-text-fill: #228B22;" +
+                            "-fx-cursor: hand;"
+            );
+        });
+        newTask.setOnMouseExited(event ->{
+            newTask.setStyle(
+                    "-fx-font-size: 13;" +
+                            "-fx-font-weight: bold;" +
+                            "-fx-text-fill: black;" +
+                            "-fx-cursor: hand;"
+            );
+        });
+
+        // Text field for editing
+        TextField editNewSubtask = new TextField();
+
+        editNewSubtask.setVisible(false);
+        editNewSubtask.setManaged(false);
+
+        // Click label
+        newTask.setOnMouseClicked(event -> {
+
+            event.consume();
+
+            newTask.setVisible(false);
+            newTask.setManaged(false);
+
+            editNewSubtask.setVisible(true);
+            editNewSubtask.setManaged(true);
+
+            editNewSubtask.requestFocus();
+        });
+
+        // Press Enter
+        editNewSubtask.setOnAction(event -> {
+
+            String name = editNewSubtask.getText().trim();
+
+            if (!name.isEmpty()) {
+                try {
+                    SubtaskOperations subtaskOperations = new SubtaskOperations();
+
+                    subtaskOperations.addNewSubtask(task.getTask_id(), name);
+
+                    editNewSubtask.clear();
+
+                    showSubtasks(task, subtaskPanel);
+
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+            }
+
+            // Switch back to label
+            editNewSubtask.setVisible(false);
+            editNewSubtask.setManaged(false);
+
+            newTask.setVisible(true);
+            newTask.setManaged(true);
+        });
+
+        box.getChildren().addAll(
+                newTask,
+                editNewSubtask
+        );
+
+        return box;
     }
 
 

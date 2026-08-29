@@ -21,7 +21,7 @@
   "colour_id" : 12,
   "name" : "Add the ability to change the task name",
   "comment" : "Allow the task name and comment to be changed",
-  "isComplete" : false
+  "isComplete" : true
 }, {
   "task_id" : 5,
   "colour_id" : 15,
@@ -39,13 +39,13 @@
   "colour_id" : 21,
   "name" : "Create subtasks",
   "comment" : "Implement subtasks linked to their parent tasks",
-  "isComplete" : false
+  "isComplete" : true
 }, {
   "task_id" : 8,
   "colour_id" : 24,
   "name" : "Test JSON saving",
   "comment" : "Make sure changes are correctly written back to the JSON file",
-  "isComplete" : false
+  "isComplete" : true
 }, {
   "task_id" : 9,
   "colour_id" : 27,
@@ -64,4 +64,16 @@
   "name" : "Test adding new tasks",
   "comment" : "",
   "isComplete" : false
+}, {
+  "task_id" : 12,
+  "colour_id" : 27,
+  "name" : "Try adding even more tasks",
+  "comment" : "",
+  "isComplete" : true
+}, {
+  "task_id" : 13,
+  "colour_id" : 7,
+  "name" : "test subtask panel clearing",
+  "comment" : "",
+  "isComplete" : true
 } ]

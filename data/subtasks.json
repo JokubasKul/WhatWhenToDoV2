@@ -57,7 +57,7 @@
   "subtask_id" : 12,
   "task_id" : 3,
   "name" : "Add the task name",
-  "isComplete" : false
+  "isComplete" : true
 }, {
   "subtask_id" : 13,
   "task_id" : 3,
@@ -157,37 +157,37 @@
   "subtask_id" : 32,
   "task_id" : 7,
   "name" : "Link subtasks to tasks",
-  "isComplete" : false
+  "isComplete" : true
 }, {
   "subtask_id" : 33,
   "task_id" : 7,
-  "name" : "Display subtasks",
-  "isComplete" : false
+  "name" : "Test subtask editing",
+  "isComplete" : true
 }, {
   "subtask_id" : 34,
   "task_id" : 7,
   "name" : "Add new subtasks",
-  "isComplete" : false
+  "isComplete" : true
 }, {
   "subtask_id" : 35,
   "task_id" : 7,
   "name" : "Delete subtasks",
-  "isComplete" : false
+  "isComplete" : true
 }, {
   "subtask_id" : 36,
   "task_id" : 8,
   "name" : "Add a test task",
-  "isComplete" : false
+  "isComplete" : true
 }, {
   "subtask_id" : 37,
   "task_id" : 8,
   "name" : "Edit the test task",
-  "isComplete" : false
+  "isComplete" : true
 }, {
   "subtask_id" : 38,
   "task_id" : 8,
   "name" : "Delete the test task",
-  "isComplete" : false
+  "isComplete" : true
 }, {
   "subtask_id" : 39,
   "task_id" : 8,
@@ -247,5 +247,25 @@
   "subtask_id" : 50,
   "task_id" : 10,
   "name" : "Test the complete workflow",
+  "isComplete" : false
+}, {
+  "subtask_id" : 51,
+  "task_id" : 7,
+  "name" : "edit subtask",
+  "isComplete" : false
+}, {
+  "subtask_id" : 52,
+  "task_id" : 7,
+  "name" : "add another subtask for testing",
+  "isComplete" : false
+}, {
+  "subtask_id" : 53,
+  "task_id" : 13,
+  "name" : "aa",
+  "isComplete" : true
+}, {
+  "subtask_id" : 54,
+  "task_id" : 13,
+  "name" : "bb",
   "isComplete" : false
 } ]
