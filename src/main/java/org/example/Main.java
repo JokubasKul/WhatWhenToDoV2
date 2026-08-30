@@ -38,6 +38,10 @@ public class Main extends Application {
         // LEFT: Tasks
         taskContainer.setPrefWidth(400);
 
+        subtaskPanel.setOnMouseClicked(event -> {
+            event.consume();
+        });
+
         root.setOnMouseClicked(event -> {
             clearSubtaskPanel();
         });
@@ -229,6 +233,11 @@ public class Main extends Application {
                     "-fx-font-size: 18;" +
                     "-fx-text-fill: gray;"
             );
+        });
+        comment.setOnMouseClicked(event -> {
+            showComment(task, subtaskPanel);
+
+            event.consume();
         });
 
         content.getChildren().addAll(
@@ -485,7 +494,7 @@ public class Main extends Application {
 
     private void showSubtasks(Task task, VBox subtaskPanel) throws IOException {
 
-        subtaskPanel.getChildren().clear();
+        clearSubtaskPanel();
 
         // Task name
         Label mainTask = new Label(task.getName());
@@ -782,6 +791,97 @@ public class Main extends Application {
         );
 
         return box;
+    }
+
+    private void showComment(Task task, VBox subtaskPanel){
+
+        clearSubtaskPanel();
+
+        Label mainTask = new Label(task.getName());
+
+        mainTask.setStyle(
+                "-fx-font-size: 18;" +
+                        "-fx-font-weight: bold;" +
+                        "-fx-cursor: hand;" +
+                        "-fx-text-fill: black;"
+        );
+        mainTask.setOnMouseEntered(event -> {
+            mainTask.setStyle("-fx-font-size: 18;" +
+                    "-fx-font-weight: bold;" +
+                    "-fx-cursor: hand;" +
+                    "-fx-text-fill: gray;"
+            );
+        });
+        mainTask.setOnMouseExited(event -> {
+            mainTask.setStyle("-fx-font-size: 18;" +
+                    "-fx-font-weight: bold;" +
+                    "-fx-cursor: hand;" +
+                    "-fx-text-fill: black;"
+            );
+        });
+
+        TextField editMainTask = new TextField(task.getName());
+
+        editMainTask.setVisible(false);
+        editMainTask.setManaged(false);
+
+
+        mainTask.setOnMouseClicked(event -> {
+
+            event.consume();
+
+            mainTask.setVisible(false);
+            mainTask.setManaged(false);
+
+            editMainTask.setVisible(true);
+            editMainTask.setManaged(true);
+
+            editMainTask.requestFocus();
+            editMainTask.selectAll();
+        });
+
+        editMainTask.setStyle(
+                "-fx-font-size: 18;" +
+                        "-fx-font-weight: bold;"
+        );
+
+        editMainTask.setOnAction(event -> {
+
+            String newName = editMainTask.getText().trim();
+
+            if (!newName.isEmpty()) {
+                try {
+                    TaskOperations taskOperations = new TaskOperations();
+
+                    taskOperations.editTaskName(
+                            task.getTask_id(),
+                            newName
+                    );
+
+                    refreshTaskContainer();
+
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+            }
+
+            // Switch back to label
+            editMainTask.setVisible(false);
+            editMainTask.setManaged(false);
+
+            mainTask.setVisible(true);
+            mainTask.setManaged(true);
+        });
+
+        TextArea comment = new TextArea(task.getComment());
+
+        comment.setPrefWidth(120);
+        comment.setWrapText(true);
+
+        subtaskPanel.getChildren().addAll(
+                mainTask,
+                comment
+        );
     }
 
 
