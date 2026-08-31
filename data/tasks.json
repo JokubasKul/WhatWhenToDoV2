@@ -3,19 +3,19 @@
   "colour_id" : 2,
   "name" : "Test task updating",
   "comment" : "Delete this task to test if the tasks can handle deletion",
-  "isComplete" : false
+  "isComplete" : true
 }, {
   "task_id" : 2,
   "colour_id" : 5,
   "name" : "Finish JavaFX basics",
   "comment" : "This is a very long comment that will automatically wrap onto multiple lines instead of continuing forever horizontally. ",
-  "isComplete" : false
+  "isComplete" : true
 }, {
   "task_id" : 3,
-  "colour_id" : 8,
+  "colour_id" : 9,
   "name" : "Create task boxes",
-  "comment" : "Display each task as a separate UI element",
-  "isComplete" : false
+  "comment" : "Display each task as a separate UI element\n\nuse this task for testing",
+  "isComplete" : true
 }, {
   "task_id" : 4,
   "colour_id" : 12,
@@ -49,21 +49,21 @@
 }, {
   "task_id" : 9,
   "colour_id" : 27,
-  "name" : "Build the main task screen",
+  "name" : "123451234512345123451234512345555555555555333",
   "comment" : "Combine the task boxes into the main application view",
-  "isComplete" : false
+  "isComplete" : true
 }, {
   "task_id" : 10,
   "colour_id" : 26,
   "name" : "Test the complete application",
   "comment" : "Check that all task functionality works together",
-  "isComplete" : false
+  "isComplete" : true
 }, {
   "task_id" : 11,
   "colour_id" : 13,
   "name" : "Test adding new tasks",
-  "comment" : "",
-  "isComplete" : false
+  "comment" : "aa",
+  "isComplete" : true
 }, {
   "task_id" : 12,
   "colour_id" : 27,
@@ -74,6 +74,72 @@
   "task_id" : 13,
   "colour_id" : 7,
   "name" : "test subtask panel clearing",
+  "comment" : "",
+  "isComplete" : true
+}, {
+  "task_id" : 14,
+  "colour_id" : 11,
+  "name" : "comment test",
+  "comment" : "avcd",
+  "isComplete" : true
+}, {
+  "task_id" : 15,
+  "colour_id" : 22,
+  "name" : "testing 6",
+  "comment" : "this is a comment test",
+  "isComplete" : true
+}, {
+  "task_id" : 16,
+  "colour_id" : 21,
+  "name" : "7",
+  "comment" : "",
+  "isComplete" : true
+}, {
+  "task_id" : 17,
+  "colour_id" : 26,
+  "name" : "8",
+  "comment" : "",
+  "isComplete" : true
+}, {
+  "task_id" : 18,
+  "colour_id" : 23,
+  "name" : "9",
+  "comment" : "",
+  "isComplete" : true
+}, {
+  "task_id" : 19,
+  "colour_id" : 27,
+  "name" : "10",
+  "comment" : "",
+  "isComplete" : true
+}, {
+  "task_id" : 20,
+  "colour_id" : 27,
+  "name" : "10",
+  "comment" : "",
+  "isComplete" : true
+}, {
+  "task_id" : 21,
+  "colour_id" : 27,
+  "name" : "10",
+  "comment" : "",
+  "isComplete" : true
+}, {
+  "task_id" : 22,
+  "colour_id" : 27,
+  "name" : "10",
+  "comment" : "",
+  "isComplete" : true
+}, {
+  "task_id" : 23,
+  "colour_id" : 3,
+  "name" : "10",
+  "comment" : "",
+  "isComplete" : true
+}, {
+  "task_id" : 24,
+  "colour_id" : 27,
+  "name" : "aa",
   "comment" : "",
   "isComplete" : true
 } ]
